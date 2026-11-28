@@ -40,6 +40,9 @@ This site runs on a Hostinger VPS behind the host's nginx:
 - `Dockerfile` / `docker-compose.yml` — build and run the Next.js standalone
   server inside Docker on `127.0.0.1:3000`.
 - `.github/workflows/deploy.yaml` — SSH deploy on push to `main`.
+- `.env.example` — runtime configuration. Contact-form lead email uses SMTP
+  (Zoho India DC: `smtppro.zoho.in`); `GET /api/contact/health` checks the
+  credentials without sending a message (see `deploy/README.md`).
 - `deploy/` — host nginx vhost, dual RSA+ECDSA TLS configuration, and the
   `check-tls.sh` post-deploy verifier. **All TLS changes belong on the VPS**, not
   in the application image.

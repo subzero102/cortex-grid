@@ -235,6 +235,97 @@ Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Setti
 **4. Only then consider protocol changes.** Re-enabling TLS 1.0/1.1 is not a
 supported fix; update the client instead.
 
+## Troubleshooting — contact form email not arriving
+
+The form returns `200` only when a configured transport actually delivered the
+lead. If every configured transport fails, `/api/contact` now returns `502` and
+the visitor is told to email `alliances@cortexgridconsulting.com` directly; the
+lead is still written to the container log.
+
+**1. Read the SMTP error first.** The route logs structured fields
+(`code`, `responseCode`, `response`, `command`) on failure:
+
+```bash
+cd /opt/cortex-grid
+docker compose logs --since 24h cortex-grid | grep -E "Email Dispatch|Lead Dispatch"
+```
+
+(`cortex-grid` is the Compose **service** name. `cortex-grid-app` is only the
+container name, so use `docker logs cortex-grid-app` if you prefer `docker`.)
+
+**2. Confirm the container sees the env you think it does.** `.env` changes do
+**not** apply to a running container:
+
+```bash
+docker compose exec cortex-grid node -e 'console.log(JSON.stringify({host:process.env.SMTP_HOST,port:process.env.SMTP_PORT,secure:process.env.SMTP_SECURE,user:process.env.SMTP_USER,from:process.env.SMTP_FROM,passLen:(process.env.SMTP_PASS||"").length,recipient:process.env.CONTACT_NOTIFICATION_EMAIL}))'
+```
+
+`passLen` should be non-zero and match the real password. If it is shorter than
+expected, the value probably contains an unquoted `$` (Compose expanded it) —
+wrap the password in single quotes and recreate:
+
+```bash
+docker compose up -d --force-recreate cortex-grid   # NOT `restart`
+```
+
+**3. Verify credentials without sending mail.** Add a token to `.env`:
+
+```bash
+openssl rand -hex 32        # put the result in CONTACT_HEALTH_TOKEN=...
+docker compose up -d --force-recreate cortex-grid
+
+curl -sS -H "x-health-token: $TOKEN" \
+  https://cortexgridconsulting.com/api/contact/health | jq
+```
+
+Interpretation:
+
+- `200` with `"ok": true` — credentials, TLS and AUTH are fine.
+- `503` with `verify.error.code`:
+  - `EAUTH` / `responseCode: 535` — wrong password, 2FA enabled without an app
+    password, SMTP access disabled, or **wrong data-center host**.
+  - `ETIMEDOUT` / `ECONNECTION` — outbound port blocked (step 5).
+  - `ESOCKET` with a certificate error — `SMTP_HOST` does not match the cert
+    (for example using `smtp.zoho.com` for a `zoho.in` mailbox).
+- `404` — `CONTACT_HEALTH_TOKEN` is not set.
+- `401` — token mismatch.
+
+**4. Zoho specifics.** This domain's MX records are `mx.zoho.in`, so it lives in
+Zoho's **India** data center. The outgoing server depends on the plan: a free
+organization uses `smtp.zoho.in`, a paid organization uses `smtppro.zoho.in`
+(not either `.com` variant). Confirm the authoritative host in Zoho Mail →
+Settings → Mail Accounts → **Server Configuration Details**, and check that
+POP/IMAP/SMTP access is enabled for the mailbox. With 2FA enabled, use an
+application-specific password generated at `accounts.zoho.in` (not `.com`).
+
+> **Zoho Free plan is web-only.** IMAP/SMTP access is a paid-plan feature, so
+> every SMTP login on the Free plan returns `535 Authentication Failed` no
+> matter which password is used. Check the plan in Zoho Mail Admin Console →
+> Subscription. Either upgrade to Mail Lite/Premium or switch to Resend
+> (`RESEND_API_KEY`) over HTTPS.
+
+**5. Is outbound SMTP allowed?** Hostinger blocks some outbound mail ports:
+
+```bash
+docker compose exec cortex-grid node -e 'const net=require("net");const s=net.connect(465,process.env.SMTP_HOST,()=>{console.log("tcp 465 reachable");s.end()});s.on("error",e=>{console.error("tcp 465 failed:",e.code);process.exit(1)})'
+```
+
+If it fails, use Resend over HTTPS 443 (`RESEND_API_KEY`) or ask the provider to
+unblock 465/587.
+
+**Sender format pitfall.** `SMTP_FROM` must contain an address and the whole
+value must be in one pair of double quotes:
+
+```
+SMTP_FROM="Cortex Grid Inquiries <alliances@cortexgridconsulting.com>"
+```
+
+`SMTP_FROM="Cortex Grid Inquiries" <alliances@...>` makes `docker compose`
+abort with `unexpected character "<"`, and a display name without an address
+makes nodemailer send `MAIL FROM:<>`, which Zoho rejects. The application now
+falls back to `"Cortex Grid Inquiries" <SMTP_USER>` when `SMTP_FROM` has no
+address, but fixing the value is still preferred.
+
 ## Notes
 
 - Private keys stay in the Docker volume. Never commit `.pem` files —
