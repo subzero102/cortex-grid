@@ -6,8 +6,10 @@ import {
   Clock,
   ShieldCheck,
   CheckCircle2,
-  Calendar
+  Calendar,
+  MessageCircle
 } from "lucide-react";
+import { WHATSAPP_URL, WHATSAPP_DISPLAY_NUMBER } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Contact Us & Schedule Consultation | Cortex Grid Consulting FZ-LLC",
@@ -65,6 +67,23 @@ export default function ContactPage() {
                         className="font-bold text-[#141413] hover:text-[#D97757] transition-colors font-mono"
                       >
                         +971585507745
+                      </a>
+                    </div>
+                  </li>
+
+                  <li className="flex items-start gap-3">
+                    <div className="p-2 rounded-lg bg-[#F4ECE4] text-[#D97757] mt-0.5">
+                      <MessageCircle className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <span className="text-xs text-[#73716B] block">Chat on WhatsApp:</span>
+                      <a
+                        href={WHATSAPP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-[#141413] hover:text-[#D97757] transition-colors font-mono"
+                      >
+                        {WHATSAPP_DISPLAY_NUMBER}
                       </a>
                     </div>
                   </li>

@@ -14,8 +14,10 @@ import {
   Mail,
   Layers,
   Headphones,
-  ArrowRight
+  ArrowRight,
+  MessageCircle
 } from "lucide-react";
+import { WHATSAPP_URL } from "@/lib/siteConfig";
 import { MobileDrawer } from "./MobileDrawer";
 
 const services = [
@@ -244,6 +246,18 @@ export const Header: React.FC = () => {
               >
                 <PhoneCall className="w-3.5 h-3.5 text-[#C75D3C]" />
                 <span>+971585507745</span>
+              </a>
+
+              {/* WhatsApp Quick Chat */}
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with us on WhatsApp"
+                className="hidden xl:inline-flex items-center gap-2 text-xs text-[#141413] hover:text-[#C75D3C] transition-colors py-2 px-3 rounded-lg border border-[#DCD6CD] hover:border-[#141413] bg-white font-mono shadow-xs"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-[#C75D3C]" />
+                <span>WhatsApp</span>
               </a>
 
               {/* Consultation CTA */}

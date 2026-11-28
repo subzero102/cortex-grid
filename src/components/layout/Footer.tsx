@@ -8,8 +8,10 @@ import {
   Mail,
   Clock,
   Send,
-  CheckCircle2
+  CheckCircle2,
+  MessageCircle
 } from "lucide-react";
+import { WHATSAPP_URL, WHATSAPP_DISPLAY_NUMBER } from "@/lib/siteConfig";
 
 export const Footer: React.FC = () => {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -208,6 +210,17 @@ export const Footer: React.FC = () => {
                   className="hover:text-[#D97757] transition-colors font-mono"
                 >
                   Phone: +971585507745
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MessageCircle className="w-4 h-4 text-[#D97757] flex-shrink-0 mt-0.5" />
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#D97757] transition-colors font-mono"
+                >
+                  WhatsApp: {WHATSAPP_DISPLAY_NUMBER}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
