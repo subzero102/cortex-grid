@@ -2,7 +2,14 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { servicesData } from "@/data/servicesData";
 import { ServiceDetailTemplate } from "@/components/services/ServiceDetailTemplate";
-import { ServiceJsonLd } from "@/components/seo/JsonLd";
+import {
+  BreadcrumbJsonLd,
+  FaqJsonLd,
+  ServiceJsonLd,
+  WebPageJsonLd
+} from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { CONTENT_UPDATED, SITE_PUBLISHED } from "@/lib/siteConfig";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -20,16 +27,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!service) {
     return {
-      title: "Service Not Found | Cortex Grid Consulting FZ-LLC"
+      title: "Service Not Found"
     };
   }
 
-  const title = `${service.title} | Cortex Grid Consulting FZ-LLC - Cloud & AI Operations`;
-  const description = service.description;
-
-  return {
-    title,
-    description,
+  return pageMetadata({
+    title: service.title,
+    description: service.description,
+    path: `/services/${service.slug}`,
     keywords: [
       service.shortTitle,
       service.badge,
@@ -38,20 +43,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "cloud migration",
       "IT consulting services",
       "Cortex Grid"
-    ],
-    openGraph: {
-      title,
-      description,
-      url: `https://cortexgrid.com/services/${service.slug}`,
-      siteName: "Cortex Grid Consulting FZ-LLC",
-      type: "website"
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description
-    }
-  };
+    ]
+  });
 }
 
 export default async function ServiceDetailPage({ params }: Props) {
@@ -62,9 +55,26 @@ export default async function ServiceDetailPage({ params }: Props) {
     notFound();
   }
 
+  const path = `/services/${service.slug}`;
+
   return (
     <main>
       <ServiceJsonLd service={service} />
+      <FaqJsonLd faqs={service.faqs} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: service.shortTitle, path }
+        ]}
+      />
+      <WebPageJsonLd
+        path={path}
+        name={service.title}
+        description={service.description}
+        dateModified={CONTENT_UPDATED}
+        datePublished={SITE_PUBLISHED}
+      />
       <ServiceDetailTemplate service={service} />
     </main>
   );

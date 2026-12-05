@@ -9,12 +9,22 @@ import {
   Calendar,
   MessageCircle
 } from "lucide-react";
-import { WHATSAPP_URL, WHATSAPP_DISPLAY_NUMBER } from "@/lib/siteConfig";
+import {
+  CONTENT_UPDATED,
+  PHONE_DISPLAY,
+  PHONE_TEL_HREF,
+  SITE_PUBLISHED,
+  WHATSAPP_URL,
+  WHATSAPP_DISPLAY_NUMBER
+} from "@/lib/siteConfig";
+import { pageMetadata } from "@/lib/seo";
+import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Contact Us & Schedule Consultation | Cortex Grid Consulting FZ-LLC",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact & Consultation Booking",
   description:
     "Get in touch with Cortex Grid Consulting FZ-LLC. Schedule a 48-Hour AI Efficiency Audit or speak with our senior multi-cloud architects and IT advisors.",
+  path: "/contact",
   keywords: [
     "Contact Cortex Grid",
     "Schedule IT Consultation",
@@ -22,11 +32,18 @@ export const metadata: Metadata = {
     "Enterprise IT Consulting",
     "Enterprise Cloud Support"
   ]
-};
+});
 
 export default function ContactPage() {
   return (
     <main className="pt-24 pb-20 bg-[#FAF8F5]">
+      <WebPageJsonLd
+        path="/contact"
+        name="Contact & Consultation Booking"
+        description="Book a consultation or 48-hour AI Efficiency Audit with Cortex Grid Consulting FZ-LLC, and reach the team directly by phone, WhatsApp or email."
+        dateModified={CONTENT_UPDATED}
+        datePublished={SITE_PUBLISHED}
+      />
       {/* Header */}
       <section className="py-16 bg-[#FAF8F5] border-b border-[#E5DFD5] relative">
         <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
@@ -63,10 +80,10 @@ export default function ContactPage() {
                     <div>
                       <span className="text-xs text-[#73716B] block">Phone number:</span>
                       <a
-                        href="tel:+971585507745"
+                        href={PHONE_TEL_HREF}
                         className="font-bold text-[#141413] hover:text-[#D97757] transition-colors font-mono"
                       >
-                        +971585507745
+                        {PHONE_DISPLAY}
                       </a>
                     </div>
                   </li>

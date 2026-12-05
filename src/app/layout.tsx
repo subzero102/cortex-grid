@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
+import { OG_IMAGE, OG_IMAGE_ALT, SITE_NAME, SITE_SHORT_NAME, SITE_URL } from "@/lib/siteConfig";
 
 export const viewport: Viewport = {
   themeColor: "#FAF8F5",
@@ -10,16 +11,15 @@ export const viewport: Viewport = {
   initialScale: 1
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://cortexgridconsulting.com";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Cortex Grid Consulting FZ-LLC | Future-Ready IT & Cost-Effective AI Operations",
-    template: "%s | Cortex Grid Consulting FZ-LLC"
+    default: `${SITE_NAME} | Future-Ready IT & Cost-Effective AI Operations`,
+    template: `%s | ${SITE_SHORT_NAME}`
   },
   description:
-    "Helping mid-market and enterprise organizations modernize IT infrastructure, optimize multi-cloud expenditure, and scale production AI workflows with predictable token economics and zero IP leakage.",
+    "Modernize IT infrastructure, optimize multi-cloud spend, and scale production AI workflows with predictable token economics and zero IP leakage.",
+  applicationName: SITE_NAME,
   keywords: [
     "AI workflow consulting",
     "cost-effective enterprise AI",
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     "managed IT services",
     "vCIO advisory"
   ],
-  authors: [{ name: "Cortex Grid Consulting FZ-LLC" }],
-  creator: "Cortex Grid Consulting FZ-LLC",
-  publisher: "Cortex Grid Consulting FZ-LLC",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   formatDetection: {
     email: false,
     address: false,
@@ -44,26 +44,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://cortexgrid.com",
-    siteName: "Cortex Grid Consulting FZ-LLC",
-    title: "Cortex Grid Consulting FZ-LLC | Future-Ready IT & Cost-Effective AI Operations",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} | Future-Ready IT & Cost-Effective AI Operations`,
     description:
       "Modernize IT infrastructure, optimize multi-cloud expenditure, and operationalize generative AI workflows with predictable token economics and zero IP leakage.",
     images: [
       {
-        url: "/og-image.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Cortex Grid Consulting FZ-LLC - Future-Ready IT & AI Operations"
+        alt: OG_IMAGE_ALT
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cortex Grid Consulting FZ-LLC | Future-Ready IT & Cost-Effective AI Operations",
+    title: `${SITE_NAME} | Future-Ready IT & Cost-Effective AI Operations`,
     description:
       "Enterprise IT architecture, sovereign RAG, multi-cloud FinOps, and 24/7 managed support.",
-    images: ["/og-image.png"]
+    images: [OG_IMAGE]
   },
   robots: {
     index: true,

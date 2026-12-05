@@ -1,15 +1,27 @@
 import { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
+import { WebPageJsonLd } from "@/components/seo/JsonLd";
+import { LEGAL_UPDATED, LEGAL_UPDATED_LABEL, SITE_PUBLISHED } from "@/lib/siteConfig";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | Cortex Grid Consulting",
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Service",
   description:
-    "Cortex Grid Consulting's Terms of Service governing technical advisory, architecture audits, and managed IT agreements."
-};
+    "Cortex Grid Consulting FZ-LLC's Terms of Service governing technical advisory, architecture audits, and managed IT agreements.",
+  path: "/terms",
+  modified: LEGAL_UPDATED
+});
 
 export default function TermsPage() {
   return (
     <main className="pt-24 pb-20 bg-[#FAF8F5]">
+      <WebPageJsonLd
+        path="/terms"
+        name="Terms of Service"
+        description="Terms governing use of the Cortex Grid Consulting website, audits, ROI calculator and professional engagements."
+        dateModified={LEGAL_UPDATED}
+        datePublished={SITE_PUBLISHED}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4ECE4] border border-[#E8D8CC] text-xs font-semibold text-[#C75D3C] mb-6 shadow-2xs">
           <ShieldCheck className="w-3.5 h-3.5 text-[#D97757]" />
@@ -20,7 +32,8 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p className="text-xs text-[#73716B] mb-8">
-          Last Updated: October 2026 • Cortex Grid Consulting LLC
+          Last Updated: <time dateTime={LEGAL_UPDATED}>{LEGAL_UPDATED_LABEL}</time> •
+          Cortex Grid Consulting FZ-LLC
         </p>
 
         <div className="space-y-8 text-sm text-[#5E5D59] leading-relaxed">
@@ -48,7 +61,7 @@ export default function TermsPage() {
           <section className="space-y-3">
             <h2 className="text-lg font-bold text-[#141413]">4. Governing Law</h2>
             <p>
-              These terms are governed by and construed in accordance with the laws of the UAE ,Ras Al Khaima without regard to its conflict of law principles.
+              These terms are governed by and construed in accordance with the laws of the UAE, Ras Al Khaimah, without regard to its conflict of law principles.
             </p>
           </section>
 

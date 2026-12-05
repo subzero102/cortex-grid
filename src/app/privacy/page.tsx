@@ -1,15 +1,27 @@
 import { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
+import { WebPageJsonLd } from "@/components/seo/JsonLd";
+import { LEGAL_UPDATED, LEGAL_UPDATED_LABEL, SITE_PUBLISHED } from "@/lib/siteConfig";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy & Data Sovereignty | Cortex Grid Consulting FZ-LLC",
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy & Data Sovereignty",
   description:
-    "Cortex Grid Consulting FZ-LLC's enterprise privacy policy, data sovereignty pledge, zero third-party AI training retention, and compliance with GDPR and CCPA."
-};
+    "Cortex Grid Consulting FZ-LLC's enterprise privacy policy, data sovereignty pledge, zero third-party AI training retention, and compliance with GDPR and CCPA.",
+  path: "/privacy",
+  modified: LEGAL_UPDATED
+});
 
 export default function PrivacyPage() {
   return (
     <main className="pt-24 pb-20 bg-[#FAF8F5]">
+      <WebPageJsonLd
+        path="/privacy"
+        name="Privacy Policy & Data Sovereignty"
+        description="How Cortex Grid Consulting FZ-LLC handles client data, telemetry and communications, including its AI data-sovereignty pledge and GDPR/CCPA alignment."
+        dateModified={LEGAL_UPDATED}
+        datePublished={SITE_PUBLISHED}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4ECE4] border border-[#E8D8CC] text-xs font-semibold text-[#C75D3C] mb-6 shadow-2xs">
           <ShieldCheck className="w-3.5 h-3.5 text-[#D97757]" />
@@ -20,7 +32,8 @@ export default function PrivacyPage() {
           Privacy Policy & Data Governance
         </h1>
         <p className="text-xs text-[#73716B] mb-8">
-          Last Updated: October 2026 • Cortex Grid Consulting FZ-LLC • License No. 47038066
+          Last Updated: <time dateTime={LEGAL_UPDATED}>{LEGAL_UPDATED_LABEL}</time> •
+          Cortex Grid Consulting FZ-LLC • License No. 47038066
         </p>
 
         <div className="space-y-8 text-sm text-[#5E5D59] leading-relaxed">

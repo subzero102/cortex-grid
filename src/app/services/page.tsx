@@ -4,11 +4,15 @@ import { servicesData } from "@/data/servicesData";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { ArrowRight, CheckCircle2, Layers } from "lucide-react";
 import { QuickConsultationSection } from "@/components/home/QuickConsultationSection";
+import { WebPageJsonLd } from "@/components/seo/JsonLd";
+import { CONTENT_UPDATED, SITE_PUBLISHED } from "@/lib/siteConfig";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Enterprise Practice Areas & Services Directory | Cortex Grid Consulting FZ-LLC",
+export const metadata: Metadata = pageMetadata({
+  title: "Enterprise Services Directory",
   description:
     "Explore Cortex Grid's six core consulting practices: AI Operations & FinOps, On-Cloud Infrastructure, Web Solutions, Workplace Email, Enterprise Software, and Professional IT.",
+  path: "/services",
   keywords: [
     "Enterprise IT Services",
     "AI Operations Consulting",
@@ -17,13 +21,20 @@ export const metadata: Metadata = {
     "Managed IT Services",
     "Cortex Grid"
   ]
-};
+});
 
 export default function ServicesDirectoryPage() {
   const serviceList = Object.values(servicesData);
 
   return (
     <main className="pt-24 bg-[#FAF8F5]">
+      <WebPageJsonLd
+        path="/services"
+        name="Enterprise Services Directory"
+        description="Cortex Grid's six consulting practices: AI operations and FinOps, cloud, web solutions, workplace email, enterprise software and professional IT."
+        dateModified={CONTENT_UPDATED}
+        datePublished={SITE_PUBLISHED}
+      />
       {/* Header Banner */}
       <section className="py-20 bg-[#FAF8F5] border-b border-[#E5DFD5] relative">
         <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />

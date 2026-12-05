@@ -11,7 +11,12 @@ import {
   CheckCircle2,
   MessageCircle
 } from "lucide-react";
-import { WHATSAPP_URL, WHATSAPP_DISPLAY_NUMBER } from "@/lib/siteConfig";
+import {
+  PHONE_DISPLAY,
+  PHONE_TEL_HREF,
+  WHATSAPP_URL,
+  WHATSAPP_DISPLAY_NUMBER
+} from "@/lib/siteConfig";
 
 export const Footer: React.FC = () => {
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -206,10 +211,10 @@ export const Footer: React.FC = () => {
               <li className="flex items-start gap-2.5">
                 <PhoneCall className="w-4 h-4 text-[#D97757] flex-shrink-0 mt-0.5" />
                 <a
-                  href="tel:+971585507745"
+                  href={PHONE_TEL_HREF}
                   className="hover:text-[#D97757] transition-colors font-mono"
                 >
-                  Phone: +971585507745
+                  Phone: {PHONE_DISPLAY}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">

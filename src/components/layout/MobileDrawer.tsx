@@ -17,7 +17,12 @@ import {
   Sparkles,
   MessageCircle
 } from "lucide-react";
-import { WHATSAPP_URL, WHATSAPP_DISPLAY_NUMBER } from "@/lib/siteConfig";
+import {
+  PHONE_DISPLAY,
+  PHONE_TEL_HREF,
+  WHATSAPP_URL,
+  WHATSAPP_DISPLAY_NUMBER
+} from "@/lib/siteConfig";
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -252,11 +257,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) =
           <div className="text-center space-y-1.5">
             <div>
               <a
-                href="tel:+971585507745"
+                href={PHONE_TEL_HREF}
                 className="text-xs text-[#5E5D59] hover:text-[#C75D3C] inline-flex items-center gap-1.5 transition-colors font-mono"
               >
                 <PhoneCall className="w-3.5 h-3.5" />
-                Phone: +971585507745
+                Phone: {PHONE_DISPLAY}
               </a>
             </div>
             <div>

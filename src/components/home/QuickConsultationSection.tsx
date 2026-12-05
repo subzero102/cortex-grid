@@ -9,7 +9,12 @@ import {
   Calendar,
   MessageCircle
 } from "lucide-react";
-import { WHATSAPP_URL, WHATSAPP_DISPLAY_NUMBER } from "@/lib/siteConfig";
+import {
+  PHONE_DISPLAY,
+  PHONE_TEL_HREF,
+  WHATSAPP_URL,
+  WHATSAPP_DISPLAY_NUMBER
+} from "@/lib/siteConfig";
 
 export const QuickConsultationSection: React.FC = () => {
   return (
@@ -70,10 +75,10 @@ export const QuickConsultationSection: React.FC = () => {
                     Phone number:
                   </span>
                   <a
-                    href="tel:+971585507745"
+                    href={PHONE_TEL_HREF}
                     className="text-sm font-bold text-[#141413] hover:text-[#D97757] transition-colors font-mono"
                   >
-                    +971585507745
+                    {PHONE_DISPLAY}
                   </a>
                 </div>
               </div>

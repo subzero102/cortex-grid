@@ -1,10 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { ServiceData } from "@/data/servicesData";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { ContactForm } from "@/components/forms/ContactForm";
+import {
+  CONTENT_UPDATED,
+  CONTENT_UPDATED_LABEL,
+  SITE_PUBLISHED,
+  SITE_PUBLISHED_LABEL
+} from "@/lib/siteConfig";
 import {
   ArrowRight,
   CheckCircle2,
@@ -21,12 +27,6 @@ interface ServiceDetailTemplateProps {
 export const ServiceDetailTemplate: React.FC<ServiceDetailTemplateProps> = ({
   service
 }) => {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const toggleFaq = (idx: number) => {
-    setOpenFaq(openFaq === idx ? null : idx);
-  };
-
   return (
     <div className="pt-24 pb-20 bg-[#FAF8F5]">
       {/* 1. Breadcrumb & Hero */}
@@ -127,6 +127,11 @@ export const ServiceDetailTemplate: React.FC<ServiceDetailTemplateProps> = ({
               </div>
             ))}
           </div>
+          <p className="mt-6 text-center text-xs text-[#73716B] max-w-3xl mx-auto">
+            Reported outcomes are drawn from completed client engagements. The
+            measurement approach behind each figure is described in the
+            implementation methodology below.
+          </p>
         </div>
       </section>
 
@@ -304,31 +309,28 @@ export const ServiceDetailTemplate: React.FC<ServiceDetailTemplateProps> = ({
 
           <div className="space-y-4">
             {service.faqs.map((faq, idx) => (
-              <div
+              <details
                 key={idx}
-                className="rounded-2xl border border-[#E5DFD5] bg-white overflow-hidden shadow-2xs"
+                open={idx === 0}
+                className="group rounded-2xl border border-[#E5DFD5] bg-white overflow-hidden shadow-2xs"
               >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(idx)}
-                  aria-expanded={openFaq === idx}
-                  className="w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-bold text-[#141413] hover:text-[#D97757] transition-colors"
-                >
+                <summary className="w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-bold text-[#141413] hover:text-[#D97757] transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                   <span>{faq.question}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-[#73716B] transition-transform duration-200 flex-shrink-0 ml-4 ${
-                      openFaq === idx ? "rotate-180 text-[#D97757]" : ""
-                    }`}
-                  />
-                </button>
-                {openFaq === idx && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#5E5D59] leading-relaxed border-t border-[#E5DFD5]">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
+                  <ChevronDown className="w-5 h-5 text-[#73716B] transition-transform duration-200 flex-shrink-0 ml-4 group-open:rotate-180 group-open:text-[#D97757]" />
+                </summary>
+                <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#5E5D59] leading-relaxed border-t border-[#E5DFD5]">
+                  {faq.answer}
+                </div>
+              </details>
             ))}
           </div>
+
+          <p className="mt-8 text-center text-xs text-[#73716B]">
+            Published <time dateTime={SITE_PUBLISHED}>{SITE_PUBLISHED_LABEL}</time>
+            {" · "}Last reviewed{" "}
+            <time dateTime={CONTENT_UPDATED}>{CONTENT_UPDATED_LABEL}</time> by the
+            Cortex Grid {service.shortTitle} practice.
+          </p>
         </div>
       </section>
 

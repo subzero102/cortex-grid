@@ -7,11 +7,15 @@ import {
   Building2
 } from "lucide-react";
 import { QuickConsultationSection } from "@/components/home/QuickConsultationSection";
+import { WebPageJsonLd } from "@/components/seo/JsonLd";
+import { CONTENT_UPDATED, SITE_PUBLISHED } from "@/lib/siteConfig";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us | Cortex Grid Consulting FZ-LLC - Enterprise IT & AI Operations",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us — Enterprise IT & AI Operations",
   description:
     "Learn about Cortex Grid Consulting FZ-LLC: our mission, architectural philosophy, security-first engineering approach, and leadership team dedicated to future-ready IT and cost-governed AI operations.",
+  path: "/about",
   keywords: [
     "About Cortex Grid",
     "Enterprise IT Consulting",
@@ -19,11 +23,18 @@ export const metadata: Metadata = {
     "Cloud Architecture Firm",
     "Enterprise IT Advisory"
   ]
-};
+});
 
 export default function AboutPage() {
   return (
     <main className="pt-24 bg-[#FAF8F5]">
+      <WebPageJsonLd
+        path="/about"
+        name="About Cortex Grid Consulting FZ-LLC"
+        description="Mission, architectural philosophy, data governance and privacy alignment of Cortex Grid Consulting FZ-LLC."
+        dateModified={CONTENT_UPDATED}
+        datePublished={SITE_PUBLISHED}
+      />
       {/* Hero */}
       <section className="py-20 bg-[#FAF8F5] border-b border-[#E5DFD5] relative">
         <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />

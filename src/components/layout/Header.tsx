@@ -17,7 +17,11 @@ import {
   ArrowRight,
   MessageCircle
 } from "lucide-react";
-import { WHATSAPP_URL } from "@/lib/siteConfig";
+import {
+  PHONE_DISPLAY,
+  PHONE_TEL_HREF,
+  WHATSAPP_URL
+} from "@/lib/siteConfig";
 import { MobileDrawer } from "./MobileDrawer";
 
 const services = [
@@ -241,11 +245,11 @@ export const Header: React.FC = () => {
             <div className="flex items-center gap-4">
               {/* Direct Support Phone */}
               <a
-                href="tel:+971585507745"
+                href={PHONE_TEL_HREF}
                 className="hidden xl:inline-flex items-center gap-2 text-xs text-[#141413] hover:text-[#C75D3C] transition-colors py-2 px-3 rounded-lg border border-[#DCD6CD] hover:border-[#141413] bg-white font-mono shadow-xs"
               >
                 <PhoneCall className="w-3.5 h-3.5 text-[#C75D3C]" />
-                <span>+971585507745</span>
+                <span>{PHONE_DISPLAY}</span>
               </a>
 
               {/* WhatsApp Quick Chat */}
