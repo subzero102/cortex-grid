@@ -18,7 +18,8 @@ import {
   WHATSAPP_DISPLAY_NUMBER
 } from "@/lib/siteConfig";
 import { pageMetadata } from "@/lib/seo";
-import { WebPageJsonLd } from "@/components/seo/JsonLd";
+import { FaqJsonLd, WebPageJsonLd } from "@/components/seo/JsonLd";
+import { CONTACT_STEPS, contactFaqs } from "./faqs";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact & Consultation Booking",
@@ -44,7 +45,7 @@ export default function ContactPage() {
         dateModified={CONTENT_UPDATED}
         datePublished={SITE_PUBLISHED}
       />
-      {/* Header */}
+      <FaqJsonLd faqs={contactFaqs} />
       <section className="py-16 bg-[#FAF8F5] border-b border-[#E5DFD5] relative">
         <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
@@ -162,6 +163,49 @@ export default function ContactPage() {
                 initialService="ai-operations"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Engagement timeline + FAQ: substantive unique copy for this route. */}
+      <section className="py-16 bg-[#FAF8F5] border-t border-[#E5DFD5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
+            What happens after you submit the form
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-[#5E5D59] max-w-3xl leading-relaxed">
+            Every enquiry is read by a senior architect, not a lead-qualification bot. The
+            sequence below is the same whether you are booking a 48-Hour AI Efficiency Audit, a
+            cloud cost review, or an ongoing managed-support retainer.
+          </p>
+          <ol className="mt-8 grid gap-6 md:grid-cols-3">
+            {CONTACT_STEPS.map((step) => (
+              <li
+                key={step.title}
+                className="rounded-2xl border border-[#E5DFD5] bg-white p-6 shadow-2xs"
+              >
+                <span className="text-xs font-mono font-bold text-[#C75D3C]">{step.step}</span>
+                <h3 className="mt-2 text-base font-bold text-[#141413]">{step.title}</h3>
+                <p className="mt-2 text-sm text-[#5E5D59] leading-relaxed">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+
+          <h2 className="mt-16 text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
+            Contact questions we answer most often
+          </h2>
+          <div className="mt-6 divide-y divide-[#E5DFD5] rounded-2xl border border-[#E5DFD5] bg-white">
+            {contactFaqs.map((faq) => (
+              <details key={faq.question} className="group p-6">
+                <summary className="cursor-pointer list-none text-base font-semibold text-[#141413] flex items-start justify-between gap-4">
+                  <span>{faq.question}</span>
+                  <span className="text-[#D97757] transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm text-[#5E5D59] leading-relaxed">{faq.answer}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
