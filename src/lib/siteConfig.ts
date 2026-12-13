@@ -38,8 +38,8 @@ export const OG_IMAGE_ALT =
   "Cortex Grid Consulting FZ-LLC — Enterprise IT & Cost-Effective AI Operations";
 
 /** ISO date used for pages whose content was last reviewed/edited. */
-export const CONTENT_UPDATED = "2026-12-05";
-export const CONTENT_UPDATED_LABEL = "5 December 2026";
+export const CONTENT_UPDATED = "2026-12-13";
+export const CONTENT_UPDATED_LABEL = "13 December 2026";
 
 /** ISO date of the site's first production release (git: 2026-10-17). */
 export const SITE_PUBLISHED = "2026-10-17";
