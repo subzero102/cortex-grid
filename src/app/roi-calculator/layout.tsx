@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { RoiCalculatorJsonLd, WebPageJsonLd } from "@/components/seo/JsonLd";
+import { FaqJsonLd, RoiCalculatorJsonLd, WebPageJsonLd } from "@/components/seo/JsonLd";
 import { CONTENT_UPDATED, SITE_PUBLISHED } from "@/lib/siteConfig";
 import { pageMetadata } from "@/lib/seo";
+import { roiFaqs } from "./faqs";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI ROI Calculator — Token Cost Savings",
@@ -33,6 +34,7 @@ export default function RoiCalculatorLayout({
         datePublished={SITE_PUBLISHED}
       />
       <RoiCalculatorJsonLd />
+      <FaqJsonLd faqs={roiFaqs} />
       {children}
     </>
   );

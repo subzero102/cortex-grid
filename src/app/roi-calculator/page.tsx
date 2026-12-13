@@ -9,6 +9,7 @@ import {
   Sliders,
   CheckCircle2
 } from "lucide-react";
+import { ROI_WORKED_EXAMPLE, roiFaqs } from "./faqs";
 
 export default function RoiCalculatorPage() {
   // Input parameters
@@ -291,6 +292,164 @@ export default function RoiCalculatorPage() {
                   </Link>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Methodology + worked example + FAQ: static, indexable copy under the tool. */}
+      <section className="pb-20 bg-[#FAF8F5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="rounded-3xl border border-[#E5DFD5] bg-white p-6 sm:p-10 shadow-2xs">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
+              How this AI cost estimate is calculated
+            </h2>
+            <div className="mt-4 space-y-4 text-sm sm:text-base text-[#5E5D59] leading-relaxed">
+              <p>
+                The calculator models the recurring inference bill of an internal AI assistant
+                and then applies two levers that do not change answer quality: semantic caching
+                and small-language-model routing. Every figure is derived from the six inputs on
+                this page — users, queries per user per day, tokens per query, cache hit ratio,
+                SLM routing share and 22 billable days per month.
+              </p>
+              <p>
+                Monthly tokens are users × queries per day × tokens per query × 22. The
+                unoptimized baseline prices all of those tokens at the blended frontier rate of
+                $15 per million. Cached traffic pays only the vector-retrieval cost of about
+                $0.05 per million. Of the remaining non-cached traffic, the share you route to a
+                small language model is priced at $0.50 per million — a blended self-hosted GPU
+                and retrieval cost — and the rest stays on the frontier model.
+              </p>
+              <p>
+                The result is a ceiling on addressable savings, not a quote. It excludes
+                engineering effort to build the cache and routing layer, re-embedding when source
+                documents change, evaluation tooling, and any dedicated-throughput or
+                data-residency premium. Use it to judge whether a programme is worth scoping, then
+                measure your real hit ratio from production logs.
+              </p>
+            </div>
+
+            <h3 className="mt-8 text-lg font-bold text-[#141413]">Worked example</h3>
+            <div className="mt-4 grid gap-6 md:grid-cols-2">
+              <table className="w-full text-sm border border-[#E5DFD5] rounded-xl overflow-hidden">
+                <caption className="sr-only">Inputs used in the worked example</caption>
+                <tbody className="divide-y divide-[#E5DFD5]">
+                  {ROI_WORKED_EXAMPLE.inputs.map(([label, value]) => (
+                    <tr key={label}>
+                      <th
+                        scope="row"
+                        className="text-left font-medium text-[#5E5D59] p-3 bg-[#FAF8F5]"
+                      >
+                        {label}
+                      </th>
+                      <td className="p-3 text-right font-mono text-[#141413]">{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <table className="w-full text-sm border border-[#E5DFD5] rounded-xl overflow-hidden">
+                <caption className="sr-only">
+                  Estimated monthly outcome for the worked example
+                </caption>
+                <tbody className="divide-y divide-[#E5DFD5]">
+                  <tr>
+                    <th
+                      scope="row"
+                      className="text-left font-medium text-[#5E5D59] p-3 bg-[#FAF8F5]"
+                    >
+                      Tokens served from cache
+                    </th>
+                    <td className="p-3 text-right font-mono text-[#141413]">
+                      {ROI_WORKED_EXAMPLE.cachedTokens}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th
+                      scope="row"
+                      className="text-left font-medium text-[#5E5D59] p-3 bg-[#FAF8F5]"
+                    >
+                      Tokens routed to SLM
+                    </th>
+                    <td className="p-3 text-right font-mono text-[#141413]">
+                      {ROI_WORKED_EXAMPLE.slmTokens}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th
+                      scope="row"
+                      className="text-left font-medium text-[#5E5D59] p-3 bg-[#FAF8F5]"
+                    >
+                      Tokens left on frontier
+                    </th>
+                    <td className="p-3 text-right font-mono text-[#141413]">
+                      {ROI_WORKED_EXAMPLE.frontierTokens}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th
+                      scope="row"
+                      className="text-left font-medium text-[#5E5D59] p-3 bg-[#FAF8F5]"
+                    >
+                      Unoptimized cost
+                    </th>
+                    <td className="p-3 text-right font-mono text-[#141413]">
+                      {ROI_WORKED_EXAMPLE.unoptimized}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th
+                      scope="row"
+                      className="text-left font-medium text-[#5E5D59] p-3 bg-[#FAF8F5]"
+                    >
+                      Optimized cost
+                    </th>
+                    <td className="p-3 text-right font-mono text-emerald-700">
+                      {ROI_WORKED_EXAMPLE.optimized}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th
+                      scope="row"
+                      className="text-left font-semibold text-[#141413] p-3 bg-[#F4ECE4]"
+                    >
+                      Monthly saving
+                    </th>
+                    <td className="p-3 text-right font-mono font-bold text-[#C75D3C]">
+                      {ROI_WORKED_EXAMPLE.savings}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th
+                      scope="row"
+                      className="text-left font-semibold text-[#141413] p-3 bg-[#F4ECE4]"
+                    >
+                      Annual saving
+                    </th>
+                    <td className="p-3 text-right font-mono font-bold text-[#C75D3C]">
+                      {ROI_WORKED_EXAMPLE.annual}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#141413] tracking-tight">
+              AI cost calculation questions
+            </h2>
+            <div className="mt-6 divide-y divide-[#E5DFD5] rounded-2xl border border-[#E5DFD5] bg-white">
+              {roiFaqs.map((faq) => (
+                <details key={faq.question} className="group p-6">
+                  <summary className="cursor-pointer list-none text-base font-semibold text-[#141413] flex items-start justify-between gap-4">
+                    <span>{faq.question}</span>
+                    <span className="text-[#D97757] transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 text-sm text-[#5E5D59] leading-relaxed">{faq.answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </div>
