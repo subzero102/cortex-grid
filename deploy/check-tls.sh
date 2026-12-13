@@ -70,16 +70,29 @@ else
   fail "HTTP returned ${code:-no response} instead of a redirect"
 fi
 
-# --- HTTPS availability ------------------------------------------------------
-for name in "${HOST}" "${WWW}"; do
-  code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 \
-    --resolve "${name}:${PORT}:${ip:-${HOST}}" "https://${name}/" 2>/dev/null)
-  if [ "${code}" = "200" ]; then
-    pass "https://${name} -> 200"
-  else
-    fail "https://${name} -> ${code:-no response}"
-  fi
-done
+# --- HTTPS availability (apex) -----------------------------------------------
+code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 \
+  --resolve "${HOST}:${PORT}:${ip:-${HOST}}" "https://${HOST}/" 2>/dev/null)
+if [ "${code}" = "200" ]; then
+  pass "https://${HOST} -> 200"
+else
+  fail "https://${HOST} -> ${code:-no response}"
+fi
+
+# --- www canonical redirect ---------------------------------------------------
+# www must be a single 301 to the apex host, preserving path and query.
+probe_path="/services?probe=1"
+want="https://${HOST}${probe_path}"
+www_code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 \
+  --resolve "${WWW}:${PORT}:${ip:-${HOST}}" "https://${WWW}${probe_path}" 2>/dev/null)
+www_location=$(curl -sSI --max-time 20 \
+  --resolve "${WWW}:${PORT}:${ip:-${HOST}}" "https://${WWW}${probe_path}" 2>/dev/null |
+  awk 'tolower($1)=="location:"{print $2}' | tr -d '\r')
+if [ "${www_code}" = "301" ] && [ "${www_location}" = "${want}" ]; then
+  pass "https://${WWW} -> 301 ${www_location}"
+else
+  fail "https://${WWW}${probe_path} -> ${www_code:-no response} ${www_location:-<no location>} (expected 301 ${want})"
+fi
 
 # --- Protocol coverage -------------------------------------------------------
 for version in tls1_2 tls1_3; do
